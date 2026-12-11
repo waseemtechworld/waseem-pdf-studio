@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: waseem-pdf-studio-engine
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: WASEEM_PREVIEW_PASSWORD
+        sync: false
+      - key: WASEEM_PUBLIC
+        value: "0"
