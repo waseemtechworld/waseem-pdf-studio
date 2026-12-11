@@ -1,0 +1,37 @@
+WASEEM PDF STUDIO – UPDATED STATIC DEPLOYMENT
+
+This is a static website. There is no build command, server, account system, paid API, database or subscription requirement.
+
+DEPLOY TO CLOUDFLARE PAGES
+1. Keep a backup of your current deployed project.
+2. Extract this ZIP file on your computer.
+3. In Cloudflare Dashboard, open Workers & Pages > your Pages project > Create deployment / Upload assets (wording may vary).
+4. Upload the extracted folder contents so index.html is at the site root (not inside an extra nested folder).
+5. Deploy, then open the live website in a private/incognito window and test the PDF tools.
+
+PDF EDITOR
+- Uses PDF.js to render and inspect pages and pdf-lib to create the output PDF.
+- Text replacement is a visual cover-and-overlay operation. It does not rewrite the original PDF text objects. Solid cover colours work best; complex backgrounds may need manual cleanup. Added text, images, replacement overlays, erasures and shapes now show in a live preview before export.
+- Added text and image content is embedded as image overlays to support broader browser font rendering, including Urdu. Existing PDF text remains unchanged unless visually covered.
+- Page reordering, deletion and rotation are applied to the exported copy.
+- Password-protected, damaged, very large or unusual PDFs may fail or exceed device memory.
+
+OCR
+- OCR runs in the visitor's browser using the open-source Tesseract.js engine.
+- The OCR engine and selected language data are downloaded from jsDelivr when first used. An internet connection is needed for first use and language changes.
+- OCR output is downloadable as UTF-8 text. Urdu/Arabic recognition may require proofreading. OCR is not a guarantee of perfect transcription.
+- Uploaded PDFs are not sent to Waseem PDF Studio servers by these tools.
+
+PRIVACY AND COST
+- No login, account, backend API, storage bucket or paid OCR API is configured.
+- Processing is local to the user's browser. OCR assets are fetched from the public CDN; PDF contents are not uploaded to the CDN.
+- The website can be offered free. Hosting, domain, CDN traffic and future optional services may still have provider limits or costs.
+
+SEARCH CONSOLE
+- The Google verification HTML file and sitemap are included. This package cannot confirm that the site is verified or that sitemap submission was accepted. Check the exact deployed property in Google Search Console after deployment.
+
+CDR OLDER-VERSION HELPER
+- Choose a .CDR file in the tool; the file remains local and is not uploaded to the website.
+- Select an older target (X3–X7) and prepare the BAS macro.
+- Open the same source CDR file in CorelDRAW for Windows, import the BAS module in the VBA editor and run SaveOlderCopy.
+- This static Cloudflare Pages site cannot itself decode and re-save CDR files. Actual conversion is performed by the installed CorelDRAW application.

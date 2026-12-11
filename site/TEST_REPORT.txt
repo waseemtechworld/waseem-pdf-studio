@@ -1,0 +1,4 @@
+PASS: node --check for tools.mjs, tools/pdf-editor.mjs, tools/pdf-form.mjs.
+PASS: new interactive form fill module round-trip using bundled PDF-lib; sample inventory text field and checkbox saved and reloaded; independently verified with PyMuPDF, visually rendered and inspected. Original printed sample content retained.
+BLOCKED: full browser tests; Chromium rejects even a data: navigation with net::ERR_BLOCKED_BY_ADMINISTRATOR.
+NOT VERIFIED: live Cloudflare deployment, all website features, OCR, CorelDRAW VBA runtime/actual native CDR compatibility. Not a production-certified or feature-complete build.

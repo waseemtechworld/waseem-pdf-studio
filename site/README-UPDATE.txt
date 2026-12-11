@@ -1,0 +1,1 @@
+ZIP root contains index.html and all site assets. Keep the current live Cloudflare Pages deployment unchanged until preview acceptance tests pass. See TEST_REPORT.txt and RELEASE_NOTES.txt. The website cannot perform standalone native CDR conversion or direct rewriting of arbitrary embedded PDF text. No fonts are separately supplied outside the existing bundled library assets.

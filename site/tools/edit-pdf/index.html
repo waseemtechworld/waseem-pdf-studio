@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free PDF Editor & OCR Online | Waseem PDF Studio</title>
+<meta name="description" content="Edit PDF text, cover and replace text, add text and images, reorder or delete pages, rotate pages and extract scanned text with OCR. Free and private in your browser.">
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/studio.css"><link rel="stylesheet" href="/tools/pdf-editor.css">
+<link rel="canonical" href="https://waseem-pdf-studio.pages.dev/tools/edit-pdf/">
+<meta property="og:title" content="Free PDF Editor & OCR Online | Waseem PDF Studio"><meta property="og:description" content="Edit PDFs and extract scanned text with OCR. Free browser-based tools."><meta property="og:url" content="https://waseem-pdf-studio.pages.dev/tools/edit-pdf/"><meta property="og:site_name" content="Waseem PDF Studio"><meta property="og:type" content="website">
+</head>
+<body>
+<header><a class="brand" href="/"><b>W</b> Waseem PDF Studio</a><a class="navlink" href="/#tools">All tools</a></header>
+<main class="pdf-editor-page">
+<a class="back" href="/#tools">‹ All tools</a>
+<div class="editor-heading"><div><p class="over">FREE PDF WORKSPACE</p><h1>PDF Editor & OCR</h1><p class="intro">Edit, annotate, rearrange pages and extract text from scanned PDFs. Your files stay on your device.</p></div><span class="privacy-pill">🔒 Private · No account</span></div>
+<section class="upload-panel" style="margin-bottom:16px"><strong>Need real text editing or Pointer / Move?</strong> <a href="/tools/native-pdf/">Open Advanced PDF Editor →</a><p class="small-note">Requires the separate PDF engine. This page remains the browser-based visual editing and OCR workspace.</p></section><section class="upload-panel" id="uploadPanel">
+<div class="step-label">STEP 1 · OPEN YOUR DOCUMENT</div>
+<label class="upload-control">Open PDF <input id="pdfFile" type="file" accept="application/pdf,.pdf"></label>
+<span id="fileName">Choose any PDF from your device. The document will open below.</span>
+<span class="small-note">Files are processed in your browser. Recommended: under 50 MB, depending on your device.</span>
+</section>
+<div class="editor-layout" id="editorLayout" hidden>
+<aside class="tools-panel">
+<h2>Editing tools</h2>
+<div class="tool-buttons">
+<button data-mode="select" class="active">Select existing text</button><button data-mode="addtext">＋ Add text</button><button data-mode="image">＋ Add image / signature</button><button data-mode="rect">＋ Add shape</button>
+</div>
+<div class="tool-fields">
+<label>Text to add or replace<textarea id="editText" rows="3" placeholder="Type the text you want to add, or select existing text on the PDF to replace it"></textarea></label>
+<div class="field-row"><label>Font size<input id="fontSize" type="number" min="6" max="96" value="16"></label><label>Text colour<input id="textColor" type="color" value="#202124"></label></div>
+<div class="field-row"><label>Cover colour<input id="coverColor" type="color" value="#ffffff"></label><label>Shape colour<input id="shapeColor" type="color" value="#2563eb"></label></div>
+<div class="field-row"><button id="applyText" class="primary" disabled>Replace text</button><button id="eraseText" disabled>Erase selected text</button></div>
+<button id="undoEdit">Undo last content edit</button>
+<p class="hint">Use only documents you are authorized to edit. Official records must be corrected by the issuer. Covering content is not secure redaction. Text that does not fit at the selected size is rejected. Latin added text is selectable; other scripts may be rendered as an image. To add: choose Add text, type above, then click the exact place on the open PDF. The new text appears in the preview immediately. To replace: choose Select existing text, click a text area on the page, edit it here and press Replace text. Replacement covers the selected area and places new text over it in the downloaded PDF. This is a visual PDF edit, not a rewrite of the original embedded text object; complex backgrounds may need touch-up.</p>
+<label class="file-button">Choose image or signature<input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp"></label>
+<hr>
+<h2>Fill existing PDF forms</h2>
+<div id="formFields"><p class="hint">Open a PDF to check for interactive form fields.</p></div>
+<button id="downloadFilled" disabled>Download filled form (.pdf)</button>
+<p class="hint">For authorized fillable forms only. Updates real interactive text fields (Latin text) and checkboxes without covering existing printed text. This separate export preserves original page order and does not include visual edits.</p>
+<hr>
+<h2>OCR – scanned PDF</h2>
+<label>OCR language<select id="ocrLang"><option value="eng">English</option><option value="urd">Urdu</option><option value="eng+urd">English + Urdu</option><option value="ara">Arabic</option></select></label>
+<button id="ocrSelect" class="primary">OCR &amp; select words for editing</button><button id="ocrPage">Extract current page text</button><button id="ocrAll">Extract all pages</button>
+<textarea id="ocrOutput" rows="6" placeholder="OCR text will appear here…" dir="auto"></textarea>
+<button id="downloadOcr" disabled>Download OCR text (.txt)</button>
+<p class="hint">For scanned PDFs, choose “OCR &amp; select words for editing”. Recognized words become clickable on the page, replacing the normal text-selection layer while OCR selection is active. Select one word, edit it and replace it. OCR accuracy varies; proofread Urdu/Arabic. Replacement changes the visible PDF appearance using a cover-and-text layer; it does not rewrite the original embedded text object.</p>
+</div>
+</aside>
+<section class="document-panel">
+<div class="document-open-heading">
+<div><span class="step-label">STEP 2 · YOUR PDF IS OPEN</span><strong>Edit the open document below</strong></div>
+<label class="change-pdf-button">Open another PDF<input id="changePdfFile" type="file" accept="application/pdf,.pdf"></label>
+</div>
+<div class="page-toolbar">
+<button id="prevPage" disabled>← Previous</button><span>Page <b id="pageNumber">–</b> / <b id="pageCount">–</b></span><button id="nextPage" disabled>Next →</button>
+<span class="toolbar-spacer"></span>
+<button id="quickAddText" class="quick-action">＋ Add text</button>
+<button id="quickAddImage" class="quick-action">＋ Add image</button>
+<button id="zoomOut">−</button><span id="zoomLabel">100%</span><button id="zoomIn">+</button>
+</div>
+<p class="canvas-instruction" id="canvasInstruction">Choose an editing option on the left. To add text: click “Add text”, type your words, then click the position on the PDF page.</p>
+<div class="canvas-scroll"><div class="page-wrap" id="pageWrap"><canvas id="pdfCanvas"></canvas><div id="textLayer" class="text-layer"></div><canvas id="editPreview" class="edit-preview" aria-hidden="true"></canvas></div></div>
+<div class="page-actions"><button id="rotatePage">Rotate page</button><button id="moveUp">Move page left</button><button id="moveDown">Move page right</button><button id="deletePage" class="danger">Delete page</button><button id="downloadPdf" class="primary">Download edited PDF</button></div>
+<p id="editorStatus" role="status" aria-live="polite"></p>
+</section>
+</div>
+</main>
+<footer><strong>Waseem Tech World</strong><span>Free tools · Files stay on your device</span></footer>
+<script src="/vendor/pdf-lib.min.js"></script><script type="module" src="/tools/pdf-editor.mjs?release=verified-package"></script>
+</body></html>
