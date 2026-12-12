@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://waseem-pdf-studio.pages.dev/sitemap.xml
+Sitemap: https://waseemtechworld.pythonanywhere.com/sitemap.xml
