@@ -23,7 +23,7 @@ if HOSTED and not PUBLIC and len(PASSWORD)<16: raise RuntimeError('Hosted previe
 def application(env,start):
     path=env.get('PATH_INFO','/'); method=env.get('REQUEST_METHOD','GET')
     def send(body,status='200 OK',kind='application/json',extra=()):
-        start(status,[('Content-Type',kind),('Content-Length',str(len(body))),('X-Content-Type-Options','nosniff'),('X-Frame-Options','SAMEORIGIN'),('Referrer-Policy','no-referrer'),('Cache-Control','no-store')]+list(extra));return [body]
+        start(status,[('Content-Type',kind),('Content-Length',str(len(body))),('X-Content-Type-Options','nosniff'),('X-Frame-Options','SAMEORIGIN'),('Referrer-Policy','strict-origin' if PUBLIC and path=='/' and method=='GET' and status=='200 OK' else 'no-referrer'),('Cache-Control','no-store')]+list(extra));return [body]
     def result(value,status='200 OK'):return send(json.dumps(value).encode(),status)
     if path=='/healthz' and method=='GET':return result({'ok':True})
     if HOSTED and not PUBLIC:
